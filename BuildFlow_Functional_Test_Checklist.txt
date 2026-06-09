@@ -1,0 +1,797 @@
+==============================================================================
+                  BUILDFLOW IL - FUNCTIONAL TEST CHECKLIST
+==============================================================================
+                    Demo App - Complete Testing Coverage
+                           Version: April 2026 (Review #5)
+                           Bug Fixes Applied: April 21, 2026
+==============================================================================
+
+BUG FIXES APPLIED:
+✅ TC-024/025: Month navigation arrows fixed for RTL
+✅ Back buttons moved to top-left (physical left for RTL)
+✅ TC-098: Delete button changed to 🗑 icon
+✅ Money tab quotes now work with workAmounts
+✅ TC-213: Logo preview fixed
+✅ TC-232-235: Simulation buttons added
+✅ ₪400 Team plan removed (Version 2 only)
+✅ TC-067: Deleted (test no longer needed)
+
+==============================================================================
+
+TABLE OF CONTENTS
+-----------------
+1. LOGIN SCREEN (TC-001 to TC-008)
+2. ONBOARDING GUIDE (TC-009 to TC-021)
+3. JOBS TAB - HOME (TC-022 to TC-045)
+4. JOB DETAIL - INFO TAB (TC-046 to TC-068)
+5. JOB DETAIL - MATERIALS TAB (TC-069 to TC-080)
+6. JOB DETAIL - WORKERS TAB (TC-081 to TC-093)
+7. JOB DETAIL - MONEY TAB (TC-094 to TC-112)
+8. QUOTE PREVIEW MODAL (TC-113 to TC-143)
+9. SIGNATURE PAD (TC-144 to TC-152)
+10. QUOTES TAB (TC-153 to TC-170)
+11. COMPLETED TAB (TC-171 to TC-186)
+12. SETTINGS TAB (TC-187 to TC-230)
+13. PAYWALL SCREEN (TC-231 to TC-255)
+14. NOTIFICATIONS (TC-256 to TC-270)
+15. ADD JOB MODAL (TC-271 to TC-295)
+16. BOTTOM NAVIGATION (TC-296 to TC-310)
+17. PAYWALL BLOCKING TESTS (TC-311 to TC-330)
+18. DEVICE MANAGEMENT (TC-331 to TC-345)
+19. STORAGE & LIMITS (TC-346 to TC-365)
+20. GRACE PERIOD & READ-ONLY MODE (TC-366 to TC-380)
+21. DATA EXPORT (TC-381 to TC-390)
+22. OFFLINE MODE (TC-391 to TC-395)
+23. SPECIAL DEMO FEATURES (TC-396 to TC-410)
+24. MARKET FIT VERIFICATION (TC-411 to TC-430)
+
+
+==============================================================================
+1. LOGIN SCREEN
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-001: "BuildFlow IL" logo and title displayed
+[ ] TC-002: "30 days free - no credit card needed" message displayed
+[ ] TC-003: "Continue with Google" button is visible and prominent
+[ ] TC-004: Clicking Google button logs in and goes to home screen
+[ ] TC-005: UI is right-to-left (Hebrew RTL)
+[ ] TC-006: After logout, user lands on login page (not settings)
+
+NEGATIVE TESTS:
+[ ] TC-007: No manual login form displayed (Google only)
+[ ] TC-008: No registration form displayed (Google only)
+
+
+==============================================================================
+2. ONBOARDING GUIDE
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-009: Guide popup appears after first login
+[ ] TC-010: 5 steps displayed with progress dots
+[ ] TC-011: Step 1 - Welcome message displayed
+[ ] TC-012: Step 2 - Jobs explanation displayed
+[ ] TC-013: Step 3 - Money tracking explanation displayed
+[ ] TC-014: Step 4 - Quotes explanation displayed
+[ ] TC-015: Step 5 - "Ready to start" message displayed
+[ ] TC-016: "Next" button advances to next step
+[ ] TC-017: "Back" button goes to previous step
+[ ] TC-018: Final button "Let's go!" closes guide
+[ ] TC-019: Progress dots show current step
+[ ] TC-020: "Skip" button dismisses guide immediately
+[ ] TC-021: Guide can be reopened from Settings > User Guide
+
+
+==============================================================================
+3. JOBS TAB (HOME)
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-022: Monthly dashboard card displayed at top
+[ ] TC-023: Month name displayed in Hebrew format
+[ ] TC-024: Left arrow navigates to previous month
+[ ] TC-025: Right arrow navigates to next month
+[ ] TC-026: Customer count for month displayed
+[ ] TC-027: Total amount for month displayed
+[ ] TC-028: Paid amount displayed with "שולם" label (green color)
+[ ] TC-029: Amount to collect displayed (red color)
+[ ] TC-030: Total cost displayed
+[ ] TC-031: Net profit displayed
+[ ] TC-032: Progress bar shows payment percentage
+[ ] TC-033: Percentage number shown under progress bar
+[ ] TC-034: Active jobs list displayed below dashboard
+[ ] TC-035: Each job card shows client name
+[ ] TC-036: Each job card shows work type
+[ ] TC-037: Each job card shows end date
+[ ] TC-038: Job status badge shows correctly (Active/Late/Days remaining/Completed)
+[ ] TC-039: Profit amount displayed on job card
+[ ] TC-040: Amount to collect displayed on job card
+[ ] TC-041: Payment progress bar on each job card
+[ ] TC-042: Clicking job card opens Job Detail screen
+[ ] TC-043: FAB button "Add Job" visible and opens Add Job modal
+[ ] TC-044: Job with date range (Apr-May) appears in BOTH months' dashboards
+
+NEGATIVE TESTS:
+[ ] TC-045: Empty month shows "No active jobs" message
+
+
+==============================================================================
+4. JOB DETAIL - INFO TAB (First tab)
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-046: Back arrow navigates back to Jobs list
+[ ] TC-047: Header shows client name
+[ ] TC-048: Tab bar shows 4 tabs in order: פרטים, חומרים, פועלים, כסף
+[ ] TC-049: Info tab (פרטים) is first tab
+[ ] TC-050: NO Quote button in Info tab (only in Money tab)
+[ ] TC-051: Client name field is editable inline
+[ ] TC-052: Phone field (primary) is editable
+[ ] TC-053: Phone 2 field is editable
+[ ] TC-054: Phone 3 field is editable
+[ ] TC-055: Email field is editable
+[ ] TC-056: Address field is editable inline
+[ ] TC-057: Start date field is editable
+[ ] TC-058: End date field is editable
+[ ] TC-059: Notes field is editable
+[ ] TC-060: Work types section shows all work items
+[ ] TC-061: Each work type is editable
+[ ] TC-062: "Add work type" button adds new input field
+[ ] TC-063: X button removes work type (except first one)
+[ ] TC-064: "Delete job" button shows confirmation dialog
+[ ] TC-065: Delete confirmation - OK button deletes job
+
+NEGATIVE TESTS:
+[ ] TC-066: Delete confirmation - Cancel button does not delete
+[DELETED] TC-067: (Test deleted - no longer needed)
+[ ] TC-068: NO WhatsApp button in Info tab (removed)
+
+
+==============================================================================
+5. JOB DETAIL - MATERIALS TAB (Second tab)
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-069: Materials tab (חומרים) is second tab
+[ ] TC-070: Total materials cost displayed at top with ₪ symbol
+[ ] TC-071: List of materials with checkbox, name, source, price
+[ ] TC-072: Checkbox toggles "bought" status
+[ ] TC-073: Bought items show strikethrough text
+[ ] TC-074: Material name input field works
+[ ] TC-075: "Where to buy" input field works
+[ ] TC-076: Price input field works with ₪ symbol
+[ ] TC-077: "Add material" button adds material to list
+[ ] TC-078: Delete button (🗑) removes material from list
+
+NEGATIVE TESTS:
+[ ] TC-079: Cannot add material without name (button does nothing)
+[ ] TC-080: Empty price defaults to 0
+
+
+==============================================================================
+6. JOB DETAIL - WORKERS TAB (Third tab)
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-081: Workers tab (פועלים) is third tab
+[ ] TC-082: Total workers cost displayed at top
+[ ] TC-083: List of workers with name, role, salary
+[ ] TC-084: "No workers yet" message when empty
+[ ] TC-085: Worker name input field works
+[ ] TC-086: Role dropdown with 15 options
+[ ] TC-087: Salary per project input field works
+[ ] TC-088: "Add worker" button adds worker to list
+[ ] TC-089: New worker appears in list immediately
+[ ] TC-090: Salary amounts show shekel symbol
+[ ] TC-091: Delete button (🗑) removes worker from list
+
+NEGATIVE TESTS:
+[ ] TC-092: Cannot add worker without name (button does nothing)
+[ ] TC-093: Empty salary defaults to 0
+
+
+==============================================================================
+7. JOB DETAIL - MONEY TAB (Fourth tab)
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-094: Money tab (כסף) is fourth/last tab
+[ ] TC-095: Quote button visible ONLY in Money tab
+[ ] TC-096: Work itemization section at top
+[ ] TC-097: Each work type has editable price input
+[ ] TC-098: Delete button (🗑) removes work item
+[ ] TC-099: Total of itemized work amounts displayed
+[ ] TC-100: Warning if work items total doesn't equal job total
+[ ] TC-101: Total job amount is editable
+[ ] TC-102: Paid amount is editable directly
+[ ] TC-103: "Amount to collect" calculated automatically
+[ ] TC-104: Materials cost field is editable (override)
+[ ] TC-105: Workers cost field is editable (override)
+[ ] TC-106: Net profit calculated automatically
+[ ] TC-107: Progress bar shows payment percentage
+[ ] TC-108: Quick payment buttons displayed (+20, +50, +100, +500, +1000, +2000, +5000)
+[ ] TC-109: Clicking payment button adds to paid amount
+[ ] TC-110: "Mark as completed" button marks job complete
+
+NEGATIVE TESTS:
+[ ] TC-111: Paid amount capped at total (cannot overpay)
+[ ] TC-112: Negative profit shows in red color
+
+
+==============================================================================
+8. QUOTE PREVIEW MODAL
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-113: Full quote displayed in professional format
+[ ] TC-114: Contractor logo displayed (if uploaded)
+[ ] TC-115: Contractor name displayed
+[ ] TC-116: Contractor license number displayed
+[ ] TC-117: Contractor phone displayed
+[ ] TC-118: Quote number displayed
+[ ] TC-119: Current date displayed
+[ ] TC-120: Client name displayed
+[ ] TC-121: Client address displayed
+[ ] TC-122: Client phone displayed
+[ ] TC-123: Work types displayed
+[ ] TC-124: Work dates displayed
+[ ] TC-125: Items table with description, quantity, unit price, total
+[ ] TC-126: Subtotal row displayed
+[ ] TC-127: VAT 18% row displayed
+[ ] TC-128: Total amount row displayed
+[ ] TC-129: Payment terms section displayed
+[ ] TC-130: Contractor signature section displayed
+[ ] TC-131: Client signature section displayed
+
+BUTTON TESTS (4 buttons only):
+[ ] TC-132: "הדפס" (Print) purple button - opens print dialog
+[ ] TC-133: "PDF" purple button - opens print dialog for PDF save
+[ ] TC-134: "שלח לחתימה בוואצאפ" green button - sends signature link via WhatsApp
+[ ] TC-135: X red button - closes modal
+[ ] TC-136: NO duplicate "שלח" WhatsApp button (removed)
+[ ] TC-137: "Simulate signature" button simulates signature received
+[ ] TC-138: Remote signature URL displayed when sent
+[ ] TC-139: "Waiting for client signature" message displayed
+
+NEGATIVE TESTS:
+[ ] TC-140: Empty quote shows warning banner "Empty quote"
+[ ] TC-141: Empty quote shows "Must add at least one item" message
+[ ] TC-142: Buttons grayed out when quote is empty
+[ ] TC-143: Clicking buttons on empty quote shows alert
+
+
+==============================================================================
+9. SIGNATURE PAD
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-144: Signature canvas displayed
+[ ] TC-145: "Sign here with finger" instruction displayed
+[ ] TC-146: Drawing with mouse creates signature
+[ ] TC-147: Drawing with touch creates signature
+[ ] TC-148: "Clear" button erases signature
+[ ] TC-149: "Save" button saves signature and closes
+[ ] TC-150: "Cancel" button closes without saving
+[ ] TC-151: Saved signature appears in quote
+[ ] TC-152: Signature shows in Quote Preview modal
+
+
+==============================================================================
+10. QUOTES TAB
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-153: "Quotes" header displayed
+[ ] TC-154: Date filter at TOP of screen (not bottom)
+[ ] TC-155: Filter has From and To date inputs
+[ ] TC-156: Jobs sorted newest to oldest by default
+[ ] TC-157: All jobs listed with quote info
+[ ] TC-158: Each card shows client name
+[ ] TC-159: Each card shows work types
+[ ] TC-160: Each card shows total amount
+[ ] TC-161: Signed quotes show green "Signed" badge
+[ ] TC-162: Unsigned quotes show red "Not signed" badge
+[ ] TC-163: "View" button opens Quote Preview modal
+[ ] TC-164: "Edit" button navigates to Job Detail > Money tab
+[ ] TC-165: "Sign" button appears for unsigned quotes
+[ ] TC-166: "Sign" button opens signature pad
+
+DELETE QUOTE TESTS (#35):
+[ ] TC-167: Delete button (🗑) visible on each quote card
+[ ] TC-168: Delete button shows confirmation: "למחוק את ההצעה והעבודה?"
+[ ] TC-169: Confirming delete removes BOTH quote AND job
+[ ] TC-170: Cancel delete keeps quote and job
+
+NEGATIVE TESTS:
+[ ] TC-171: Filter with no matches shows empty list
+
+
+==============================================================================
+11. COMPLETED TAB
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-172: "Completed Jobs" header displayed
+[ ] TC-173: Date filter section at top with From input
+[ ] TC-174: Date filter section with To input
+[ ] TC-175: Jobs sorted newest to oldest by default
+[ ] TC-176: Completed jobs listed below filter
+[ ] TC-177: Each card shows client name
+[ ] TC-178: Each card shows work types
+[ ] TC-179: Each card shows end date
+[ ] TC-180: Total amount displayed on card
+[ ] TC-181: Profit amount displayed on card
+[ ] TC-182: Clicking job card opens Job Detail
+[ ] TC-183: Date filter "From" filters correctly
+[ ] TC-184: Date filter "To" filters correctly
+[ ] TC-185: Delete button (🗑) removes completed job with confirmation
+
+NEGATIVE TESTS:
+[ ] TC-186: "No completed jobs yet" message when empty
+[ ] TC-187: Filter with no matches shows empty list
+
+
+==============================================================================
+12. SETTINGS TAB
+==============================================================================
+
+TRIAL STATUS (when not subscribed):
+[ ] TC-188: Trial status card displayed
+[ ] TC-189: Days remaining in trial displayed
+[ ] TC-190: Trial progress bar displayed
+[ ] TC-191: "Upgrade now" button opens paywall
+[ ] TC-192: "Simulate trial end" button sets trial to 0 days
+
+SUBSCRIBED STATUS (when subscribed):
+[ ] TC-193: "Active subscription" badge displayed
+[ ] TC-194: Current plan name displayed (בסיסי or צוות)
+[ ] TC-195: Current plan price displayed (₪150 only in V1)
+[ ] TC-196: Renewal date displayed
+[ ] TC-197: Auto-renewal toggle displayed
+[ ] TC-198: Toggle ON state works
+[ ] TC-199: Toggle OFF shows cancel confirmation
+[ ] TC-200: Cancel confirmation - "Yes" disables auto-renewal
+[ ] TC-201: Cancel confirmation - "No" keeps auto-renewal
+
+PROFILE SECTION:
+[ ] TC-202: Profile section displayed
+[ ] TC-203: Name field displayed
+[ ] TC-204: Phone field displayed
+[ ] TC-205: Email field displayed (#2 - NEW)
+[ ] TC-206: License number field displayed
+[ ] TC-207: Address field displayed
+[ ] TC-208: "Edit" button enables editing mode
+[ ] TC-209: Fields become editable in edit mode
+[ ] TC-210: "Save" button saves changes
+
+LOGO SECTION:
+[ ] TC-211: Logo upload section displayed
+[ ] TC-212: "Upload logo" button opens file picker
+[ ] TC-213: Uploaded logo appears in preview
+[ ] TC-214: "Remove" button removes logo
+
+SUPPORT SECTION:
+[ ] TC-215: Support section displayed
+[ ] TC-216: WhatsApp support link opens wa.me
+[ ] TC-217: "24/7 support" text displayed (#55)
+[ ] TC-218: Email support link opens mailto
+[ ] TC-219: User guide link reopens onboarding guide
+[ ] TC-220: "Logout" button returns to LOGIN PAGE (not settings)
+
+SUBSCRIPTION PLANS INFO:
+[ ] TC-221: ₪150/month plan shows "3 מכשירים (חסימה ב-4)" (#38, #47)
+[ ] TC-222: ₪150/month plan shows "50 עבודות בחודש"
+[ ] TC-223: ₪150/month plan shows "500MB אחסון"
+[V2] TC-224: ₪400/month plan shows "6 מכשירים (חסימה ב-7)" (Version 2 only)
+[V2] TC-225: ₪400/month plan shows "5 משתמשים" (Version 2 only)
+[V2] TC-226: ₪400/month plan shows "5GB אחסון" (Version 2 only)
+
+MANAGE DEVICES LINK:
+[ ] TC-227: "ניהול מכשירים" link visible in Settings (#47)
+[ ] TC-228: Clicking link opens Manage Devices screen
+[ ] TC-229: Current device count displayed
+
+DATA EXPORT:
+[ ] TC-230: "הורד את כל המידע שלי" button visible (#60)
+
+
+==============================================================================
+13. PAYWALL SCREEN
+==============================================================================
+
+TRIGGER TESTS (#41):
+[ ] TC-231: Paywall appears when trial expires (30 days)
+[ ] TC-232: Paywall appears when storage limit reached
+[ ] TC-233: Paywall appears when jobs limit reached (50 for Solo)
+[ ] TC-234: Paywall appears when quotes limit reached (50 for Solo)
+[ ] TC-235: Paywall appears when subscription expires
+
+MESSAGE TESTS (#41):
+[ ] TC-236: Trial expired shows: "תקופת הניסיון הסתיימה! שדרג כדי להמשיך"
+[ ] TC-237: Storage limit shows: "נגמר לך המקום! שדרג כדי להמשיך"
+[ ] TC-238: Jobs limit shows: "הגעת למגבלת העבודות! שדרג כדי להמשיך"
+[ ] TC-239: Quotes limit shows: "הגעת למגבלת ההצעות! שדרג כדי להמשיך"
+[ ] TC-240: Subscription expired shows: "המנוי שלך פג! חדש את המנוי כדי להמשיך"
+
+PLAN DISPLAY TESTS (#43):
+[ ] TC-241: Basic plan card displayed
+[ ] TC-242: Basic plan shows "בסיסי - ₪150/חודש"
+[ ] TC-243: Basic plan shows "50 עבודות בחודש"
+[ ] TC-244: Basic plan shows "50 הצעות מחיר"
+[ ] TC-245: Basic plan shows "3 מכשירים (חסימה ב-4)"
+[ ] TC-246: Basic plan shows "500MB אחסון"
+[V2] TC-247: Pro plan card displayed (Version 2 only)
+[V2] TC-248: Pro plan shows "צוות - ₪400/חודש" (Version 2 only)
+[V2] TC-249: Pro plan shows "עבודות ללא הגבלה" (Version 2 only)
+[V2] TC-250: Pro plan shows "5 משתמשים" (Version 2 only)
+[V2] TC-251: Pro plan shows "6 מכשירים (חסימה ב-7)" (Version 2 only)
+[V2] TC-252: Pro plan shows "5GB אחסון" (Version 2 only)
+
+FREE TRIAL COMPARISON (#43):
+[ ] TC-253: Free trial box shows "מכשיר אחד בלבד (חסימה ב-2)"
+[ ] TC-254: Free trial box shows "10 עבודות"
+[ ] TC-255: Free trial box shows "10 הצעות מחיר"
+
+SELECTION & PURCHASE:
+[ ] TC-256: Clicking plan selects it (blue border)
+[ ] TC-257: "Purchase subscription" button enabled when plan selected
+[ ] TC-258: Purchasing subscription closes paywall
+[ ] TC-259: Subscribed state saved after purchase
+
+AFTER PAYMENT (#44):
+[ ] TC-260: Confirmation message: "התשלום התקבל! תודה שבחרת ב-BuildFlow"
+[ ] TC-261: Renewal date displayed: "המנוי שלך מתחדש ב: [DATE]"
+[ ] TC-262: Redirects to home screen (עבודות)
+
+NEGATIVE TESTS:
+[ ] TC-263: "Choose a plan first" shown when no plan selected
+[ ] TC-264: Button grayed out when no plan selected
+[ ] TC-265: "התנתק" (Logout) button visible on paywall
+
+
+==============================================================================
+14. NOTIFICATIONS
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-266: Bell icon in header visible
+[ ] TC-267: Bell icon shows notification count badge
+[ ] TC-268: Clicking bell opens notification panel
+[ ] TC-269: Late jobs show "Work is late!" in red
+[ ] TC-270: Jobs ending soon (3 days) show "X days remaining" in orange
+[ ] TC-271: Clicking notification opens relevant job
+[ ] TC-272: "Close" button closes notification panel
+
+PUSH NOTIFICATION TYPES (#59):
+[ ] TC-273: Job ending soon notification (3 days before)
+[ ] TC-274: Job overdue notification
+[ ] TC-275: Quote signed by client notification
+
+NEGATIVE TESTS:
+[ ] TC-276: No badge when no notifications
+
+
+==============================================================================
+15. ADD JOB MODAL
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-277: Modal opens from FAB button
+[ ] TC-278: "New Job" title displayed
+[ ] TC-279: X button closes modal
+[ ] TC-280: Client name field works
+[ ] TC-281: Phone field (primary) works
+[ ] TC-282: Phone 2 field works
+[ ] TC-283: Phone 3 field works
+[ ] TC-284: Email field works
+[ ] TC-285: Address field works
+[ ] TC-286: Work types section displayed
+[ ] TC-287: "Add another work" button adds input
+[ ] TC-288: X removes work type (except first)
+[ ] TC-289: Total price field works
+[ ] TC-290: Advance payment field works
+[ ] TC-291: Start date picker works
+[ ] TC-292: End date picker works
+[ ] TC-293: Notes field works
+[ ] TC-294: "Save job" button creates job
+[ ] TC-295: "Saved!" confirmation appears
+[ ] TC-296: Modal closes after save
+[ ] TC-297: New job appears in dashboard immediately
+[ ] TC-298: Job without dates defaults to today's date
+
+NEGATIVE TESTS:
+[ ] TC-299: Cannot save without client name
+[ ] TC-300: Cannot save without total price
+
+
+==============================================================================
+16. BOTTOM NAVIGATION
+==============================================================================
+
+POSITIVE TESTS:
+[ ] TC-301: 4 tabs visible (NOT 5 - Summary removed)
+[ ] TC-302: Jobs tab (עבודות) icon and label displayed
+[ ] TC-303: Quotes tab (הצעות) icon and label displayed
+[ ] TC-304: Completed tab (הושלם) icon and label displayed
+[ ] TC-305: Settings tab (הגדרות) icon and label displayed
+[ ] TC-306: NO Summary tab (removed)
+[ ] TC-307: Active tab highlighted with blue line
+[ ] TC-308: Clicking tab switches to that screen
+[ ] TC-309: Settings tab always accessible (even when trial expired)
+
+NEGATIVE TESTS:
+[ ] TC-310: Jobs tab blocked when trial expired (shows paywall)
+[ ] TC-311: Quotes tab blocked when trial expired (shows paywall)
+[ ] TC-312: Completed tab blocked when trial expired (shows paywall)
+
+
+==============================================================================
+17. PAYWALL BLOCKING TESTS (#42)
+==============================================================================
+
+TRIAL EXPIRED BLOCKING:
+[ ] TC-313: Clicking Jobs tab when trial=0 shows paywall
+[ ] TC-314: Clicking Quotes tab when trial=0 shows paywall
+[ ] TC-315: Clicking Completed tab when trial=0 shows paywall
+[ ] TC-316: FAB "Add Job" button when trial=0 shows paywall
+[ ] TC-317: Save job button when trial=0 shows paywall
+[ ] TC-318: Clicking job card when trial=0 shows paywall
+[ ] TC-319: "Add worker" button when trial=0 shows paywall
+[ ] TC-320: "Add material" button when trial=0 shows paywall
+[ ] TC-321: Payment buttons when trial=0 shows paywall
+[ ] TC-322: "Add quote item" button when trial=0 shows paywall
+[ ] TC-323: Quote "View" button when trial=0 shows paywall
+[ ] TC-324: Quote "Edit" button when trial=0 shows paywall
+[ ] TC-325: Quote "Sign" button when trial=0 shows paywall
+[ ] TC-326: Settings tab accessible when trial=0
+
+LOGIN AFTER EXPIRATION (#42):
+[ ] TC-327: If logged out when expired → login redirects to paywall
+[ ] TC-328: Cannot access app until subscribed
+[ ] TC-329: "Subscribe Now" screen shown
+
+SETTINGS ALWAYS ACCESSIBLE:
+[ ] TC-330: Can view profile when blocked
+[ ] TC-331: Can view subscription status when blocked
+[ ] TC-332: Can logout when blocked
+
+
+==============================================================================
+18. DEVICE MANAGEMENT (#47)
+==============================================================================
+
+MANAGE DEVICES SCREEN:
+[ ] TC-333: Screen title "ניהול מכשירים" displayed
+[ ] TC-334: List of connected devices displayed
+[ ] TC-335: Each device shows device name
+[ ] TC-336: Each device shows last active date
+[ ] TC-337: Current device marked with ⭐
+[ ] TC-338: Logout button (X) on each device (except current)
+[ ] TC-339: Clicking logout removes device from list
+
+DEVICE LIMIT ENFORCEMENT:
+[ ] TC-340: Free trial: block on 2nd device
+[ ] TC-341: Free trial shows: "הגעת למגבלת המכשירים. התנתק ממכשיר אחר כדי להמשיך"
+[ ] TC-342: Free trial shows: "שדרג כדי להתחבר מיותר מכשירים"
+[ ] TC-343: Solo (150 NIS): block on 4th device
+[V2] TC-344: Team (400 NIS): block on 7th device (Version 2 only)
+[ ] TC-345: All blocked devices show same message format
+
+
+==============================================================================
+19. STORAGE & LIMITS (#37, #38, #39)
+==============================================================================
+
+FREE TRIAL LIMITS:
+[ ] TC-346: Jobs limit: 10 jobs
+[ ] TC-347: Quotes limit: 10 quotes
+[ ] TC-348: Workers limit: 5 workers
+[ ] TC-349: Photos per job: 3 photos
+[ ] TC-350: Devices: 1 device
+
+SOLO PLAN LIMITS (150 NIS):
+[ ] TC-351: Jobs limit: 50/month
+[ ] TC-352: Quotes limit: 50/month
+[ ] TC-353: Workers per job: 5
+[ ] TC-354: Devices: 3
+[ ] TC-355: Photos per job: 10
+[ ] TC-356: Storage: 500 MB
+
+TEAM PLAN LIMITS (400 NIS) - VERSION 2 ONLY:
+[V2] TC-357: Jobs: Unlimited (Version 2 only)
+[V2] TC-358: Quotes: Unlimited (Version 2 only)
+[V2] TC-359: Workers per job: 20 (Version 2 only)
+[V2] TC-360: Team users: 5 (Version 2 only)
+[V2] TC-361: Devices: 6 (Version 2 only)
+[V2] TC-362: Photos per job: 30 (Version 2 only)
+[V2] TC-363: Storage: 5 GB (Version 2 only)
+
+WARNING NOTIFICATIONS (#46):
+[ ] TC-364: 80% storage warning: "נשאר לך מעט מקום אחסון"
+[ ] TC-365: 95% storage warning: "המקום כמעט נגמר! שדרג עכשיו"
+[ ] TC-366: 80% jobs warning: "השתמשת ב-80% מהעבודות החודשיות"
+[ ] TC-367: Trial 7 days warning: "נשארו לך 7 ימים בתקופת הניסיון"
+[ ] TC-368: Trial 1 day warning: "מחר מסתיימת תקופת הניסיון!"
+[ ] TC-369: Subscription renewal warning: "המנוי שלך מתחדש בעוד 7 ימים"
+
+
+==============================================================================
+20. GRACE PERIOD & READ-ONLY MODE (#49, #50)
+==============================================================================
+
+GRACE PERIOD (3 DAYS):
+[ ] TC-370: After subscription expires: 3-day grace period
+[ ] TC-371: During grace period: full access (no blocking)
+[ ] TC-372: Warning banner: "המנוי שלך פג. נשארו X ימים לחדש"
+[ ] TC-373: After 3 days: read-only mode starts
+
+READ-ONLY MODE:
+[ ] TC-374: Can VIEW all jobs
+[ ] TC-375: Can VIEW all quotes
+[ ] TC-376: Can VIEW all photos
+[ ] TC-377: Cannot ADD new jobs (button blocked)
+[ ] TC-378: Cannot EDIT existing jobs (fields disabled)
+[ ] TC-379: Cannot ADD new quotes
+[ ] TC-380: Banner shown: "המנוי פג. חדש כדי לערוך ולהוסיף"
+
+DOWNGRADE FLOW (#48):
+[ ] TC-381: Can downgrade Team → Solo in Settings
+[ ] TC-382: If over Solo limits: keep ALL existing data
+[ ] TC-383: Cannot add NEW jobs/quotes until under limit
+[ ] TC-384: Message: "יש לך יותר עבודות מהמותר בתוכנית. מחק עבודות ישנות או שדרג חזרה"
+
+
+==============================================================================
+21. DATA EXPORT (#60)
+==============================================================================
+
+EXPORT FUNCTIONALITY:
+[ ] TC-385: "הורד את כל המידע שלי" button in Settings
+[ ] TC-386: Clicking button starts export
+[ ] TC-387: Export includes: jobs, quotes, client info, photos
+[ ] TC-388: Export format: JSON or PDF
+[ ] TC-389: Download prompt appears
+
+DATA DELETION WARNING:
+[ ] TC-390: Warning email 7 days before deletion
+[ ] TC-391: Free trial users: data kept 30 days after expiration
+[ ] TC-392: Paid users: data kept 1 year after expiration
+
+
+==============================================================================
+22. OFFLINE MODE (#57)
+==============================================================================
+
+[ ] TC-393: When no internet: show error message
+[ ] TC-394: Error message: "אין חיבור לאינטרנט. נסה שוב"
+[ ] TC-395: No offline data saving (future feature)
+[ ] TC-396: Retry button available
+[ ] TC-397: App doesn't crash when offline
+
+
+==============================================================================
+23. SPECIAL DEMO FEATURES
+==============================================================================
+
+[ ] TC-398: "Simulate signature received" button works
+[ ] TC-399: "Simulate trial end" button works
+[ ] TC-400: "Simulate storage full" button works
+[ ] TC-401: "Simulate grace period" button works
+[ ] TC-402: Remote signature generates unique URL (buildflow.co.il/sign/abc123)
+[ ] TC-403: Remote signature shows URL in green box
+[ ] TC-404: Remote signature simulates completion after 3 seconds
+[ ] TC-405: Print dialog opens when clicking Print button
+[ ] TC-406: Print dialog opens when clicking PDF button (save as PDF)
+[ ] TC-407: WhatsApp opens with pre-filled signature link message
+[ ] TC-408: Device limit simulation
+[ ] TC-409: Read-only mode simulation
+[ ] TC-410: Downgrade simulation
+
+
+==============================================================================
+24. MARKET FIT VERIFICATION
+==============================================================================
+
+CORE FEATURES:
+[ ] TC-411: Quote management - Create, edit, send quotes works
+[ ] TC-412: Digital signatures - Canvas signature works
+[ ] TC-413: Digital signatures - Remote signature works
+[ ] TC-414: Payment tracking - Track paid/remaining per job works
+[ ] TC-415: Job organization - Jobs by month works
+[ ] TC-416: Job organization - Jobs appear in ALL months they span
+[ ] TC-417: Job organization - Status badges work
+[ ] TC-418: Cost tracking - Materials costs work
+[ ] TC-419: Cost tracking - Workers costs work
+[ ] TC-420: Client communication - WhatsApp integration works
+[ ] TC-421: Profit calculation - Automatic profit computation works
+
+UI/UX:
+[ ] TC-422: Mobile-first - Works on mobile screen (390px)
+[ ] TC-423: Hebrew/RTL - Full Hebrew interface works
+[ ] TC-424: Hebrew/RTL - RTL layout correct
+[ ] TC-425: Simple pricing - Clear subscription options displayed
+
+SUBSCRIPTION SYSTEM:
+[ ] TC-426: Free trial limits enforced
+[ ] TC-427: Paywall triggers correctly
+[ ] TC-428: Device limits enforced
+[ ] TC-429: Grace period works
+[ ] TC-430: Read-only mode works
+
+
+==============================================================================
+                           END OF CHECKLIST
+==============================================================================
+
+SUMMARY:
+--------
+Total Test Cases: 430
+
+SECTIONS:
+- Login: TC-001 to TC-008 (8 tests)
+- Onboarding: TC-009 to TC-021 (13 tests)
+- Jobs Tab: TC-022 to TC-045 (24 tests)
+- Job Detail - Info: TC-046 to TC-068 (23 tests)
+- Job Detail - Materials: TC-069 to TC-080 (12 tests)
+- Job Detail - Workers: TC-081 to TC-093 (13 tests)
+- Job Detail - Money: TC-094 to TC-112 (19 tests)
+- Quote Preview: TC-113 to TC-143 (31 tests)
+- Signature Pad: TC-144 to TC-152 (9 tests)
+- Quotes Tab: TC-153 to TC-171 (19 tests)
+- Completed Tab: TC-172 to TC-187 (16 tests)
+- Settings Tab: TC-188 to TC-230 (43 tests)
+- Paywall: TC-231 to TC-265 (35 tests)
+- Notifications: TC-266 to TC-276 (11 tests)
+- Add Job Modal: TC-277 to TC-300 (24 tests)
+- Bottom Navigation: TC-301 to TC-312 (12 tests)
+- Paywall Blocking: TC-313 to TC-332 (20 tests)
+- Device Management: TC-333 to TC-345 (13 tests)
+- Storage & Limits: TC-346 to TC-369 (24 tests)
+- Grace Period & Read-Only: TC-370 to TC-384 (15 tests)
+- Data Export: TC-385 to TC-392 (8 tests)
+- Offline Mode: TC-393 to TC-397 (5 tests)
+- Demo Features: TC-398 to TC-410 (13 tests)
+- Market Fit: TC-411 to TC-430 (20 tests)
+
+KEY CHANGES FROM PREVIOUS VERSION (Review #5):
+----------------------------------------------
+- Delete quote now also deletes job (TC-167 to TC-170)
+- Email field added to Settings profile (TC-205)
+- 24/7 support text (TC-217)
+- Device limits with blocking info (TC-221, TC-224, TC-245, TC-251)
+- Manage Devices screen (TC-227-229, TC-333-345)
+- Data export button (TC-230, TC-385-392)
+- All paywall trigger messages (TC-236-240)
+- Subscription plan details with limits (TC-241-255)
+- After payment confirmation (TC-260-262)
+- Device limit enforcement (TC-340-345)
+- Free trial/Solo/Team limits (TC-346-369)
+- Warning notifications (TC-364-369)
+- Grace period 3 days (TC-370-373)
+- Read-only mode (TC-374-380)
+- Downgrade flow (TC-381-384)
+- Offline mode error (TC-393-397)
+- New demo simulation buttons (TC-400-401, TC-408-410)
+
+REFERENCES TO DECISIONS DOCUMENT:
+---------------------------------
+- #2: Settings fields (email added)
+- #35: Delete quote → deletes job
+- #37: Free trial limits
+- #38: Subscription tiers
+- #39: Storage protection
+- #40: Storage limit paywall
+- #41-46: Complete upgrade/paywall flow
+- #47: Device limit enforcement
+- #48: Downgrade flow
+- #49: Cancellation & data retention
+- #50: Grace period
+- #55: 24/7 support
+- #57: Offline mode (no offline support)
+- #59: Push notifications
+- #60: Data export before deletion
+
+Created: April 2026 (Review #5)
+For: BuildFlow IL Demo App
+==============================================================================

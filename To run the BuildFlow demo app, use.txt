@@ -1,0 +1,9 @@
+To run the BuildFlow demo app, use these commands:
+
+  cd "C:\Users\andre\Downloads\BuildFlow\buildflow-demo"
+  npm run dev
+
+
+
+   the app should open in your browser (usually at
+  http://localhost:5173).

@@ -1,0 +1,29 @@
+bugs 
+
+Test 24+25 — it’s the opposite in the demo. Please check.
+
+The name of the app is Buring. Let’s give it a catchy name based on its purpose—something every construction professional would immediately want.
+
+All the back buttons need to be on the top left side.
+
+Test 67 its ok you can delete it 
+Test 98 — the button is not there. Please check.
+
+In the Money tab, whether you assign money per work item or not, when you click on quotes it says there are no items.
+This is not happening — [ ] TC-213: Uploaded logo appears in preview.
+
+TRIGGER TESTS (#41): 
+TC-232: Paywall appears when storage limit is reached — I clicked “simulate,” but it’s not happening.
+TC-233: Paywall appears when the jobs limit is reached (50 for Solo) — how can I simulate this?
+[ ] TC-234: Paywall appears when the quotes limit is reached (50 for Solo) — how can I simulate this?
+TC-235: Paywall appears when the subscription expires — how can I simulate this?
+
+MESSAGE TESTS (#41):
+ TC-237: Storage limit shows: "נגמר לך המקום! שדרג כדי להמשיך"  how can I simulate this?
+TC-238: Jobs limit shows: "הגעת למגבלת העבודות! שדרג כדי להמשיך" - how can I simulate this?
+[ ] TC-239: Quotes limit shows: "הגעת למגבלת ההצעות! שדרג כדי להמשיך" - how can I simulate this?
+[ ] TC-240: Subscription expired shows: "המנוי שלך פג! חדש את המנוי כדי להמשיך" - how can I simulate this?
+
+
+
+**Remove the 400 NIS subscription for now. It will be implemented in the second version, not in the first version that we launch. Please update this in all relevant documents.**
